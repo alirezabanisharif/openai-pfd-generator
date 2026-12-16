@@ -12,7 +12,7 @@
 
 No extraction, Windows installer or local server is required for this edition. The upload option depends on your account and workspace permissions. New drawings depend on Python and file access in your chat. See [OpenAI’s import instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
 
-[Illustrated user manual and 117 searchable symbols](PFD-Generator-ChatGPT-Manual.html) · [English video walkthrough](PFD-Generator-ChatGPT-EN.mp4)
+[Illustrated user manual and 117 searchable symbols](docs/PFD-Generator-ChatGPT-Manual.html) · [English video walkthrough](docs/PFD-Generator-ChatGPT-EN.mp4)
 
 Download the manual using **Download raw file** and open the HTML locally to use its interactive atlas.
 
@@ -20,18 +20,17 @@ Download the manual using **Download raw file** and open the HTML locally to use
 
 > Use PFD Generator to draw the bundled ethanol distillation example. Show the condenser, reflux drum, reboiler and eight numbered streams. Check routing and export SVG and PDF.
 
-![Ethanol distillation PFD with eight numbered streams](ethanol-column-pfd.svg)
+![Ethanol distillation PFD with eight numbered streams](examples/ethanol-column-pfd.svg)
 
 Follow vapor from C-101 through E-101 to the reflux drum. Stream 5 returns as reflux. Stream 6 leaves as the distillate product. The example uses illustrative assumptions and requires qualified engineering review.
 
-## Developer resources
+## Repository guide
 
-The ChatGPT ZIP bundles a portable skill and Python drawing code. The optional desktop sources in this repository are maintained separately. The Windows launcher, older desktop archive and MCP server are for the Codex desktop workflow only. They are not required for ChatGPT import.
-
-| File | Purpose |
+| Folder | Contents |
 | --- | --- |
-| [symbols_embedded.py](symbols_embedded.py) | 117 vector symbols and named ports |
-| [engine.py](engine.py) | Structured diagram validation and rendering |
-| [pfd_lib.py](pfd_lib.py) | Drawing, routing and export library |
-| [server.py](server.py) | Optional desktop MCP integration |
-| [Audit](AUDIT.md) | Desktop regression checks and limitations |
+| [docs](docs/) | Illustrated manual, English video and change log |
+| [examples](examples/) | Ethanol distillation, flow control and transfer line diagrams |
+| [desktop](desktop/) | Optional Codex desktop installer, Python sources and MCP server |
+| [archive](archive/) | Historical Git bundle |
+
+For desktop development, see the [drawing engine](desktop/engine.py), [symbol library](desktop/symbols_embedded.py) and [audit notes](docs/AUDIT.md). Keep the Windows launcher and the desktop ZIP together in the same folder.
