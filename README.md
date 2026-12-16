@@ -1,6 +1,6 @@
 # PFD Generator for OpenAI ChatGPT
 
-**Alireza Banisharif** · Independent plugin · ChatGPT edition 1.2.1 · [MIT](LICENSE)
+**Alireza Banisharif** · Independent plugin · ChatGPT edition 1.2.2 · [MIT](LICENSE)
 
 ## [Download PFD-Generator-OpenAI.zip](https://github.com/alirezabanisharif/openai-pfd-generator/raw/refs/heads/main/PFD-Generator-OpenAI.zip)
 
