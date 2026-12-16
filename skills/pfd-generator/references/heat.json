@@ -1,0 +1,106 @@
+{
+  "kind": "UFD",
+  "project": {
+    "title": "Utility heat recovery",
+    "company": "",
+    "client": "",
+    "project": "",
+    "project_number": "",
+    "drawing_number": "UFD-001",
+    "revision": "A",
+    "date": "",
+    "sheet": "1 / 1",
+    "status": "For review",
+    "drawn": "",
+    "checked": "",
+    "approved": "",
+    "logo_png": ""
+  },
+  "paper": "A3",
+  "equipment": [
+    {
+      "tag": "IN",
+      "symbol": "block",
+      "label": "",
+      "x": 210,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": "feed",
+      "dcs": false
+    },
+    {
+      "tag": "E-1",
+      "symbol": "hx_generic",
+      "label": "",
+      "x": 570,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": false
+    },
+    {
+      "tag": "E-2",
+      "symbol": "hx_generic",
+      "label": "",
+      "x": 930,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": false
+    },
+    {
+      "tag": "OUT",
+      "symbol": "block",
+      "label": "",
+      "x": 1290,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": "product",
+      "dcs": false
+    }
+  ],
+  "streams": [
+    {
+      "id": "1",
+      "source": "IN.right",
+      "target": "E-1.left",
+      "kind": "utility",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    },
+    {
+      "id": "2",
+      "source": "E-1.right",
+      "target": "E-2.left",
+      "kind": "utility",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    },
+    {
+      "id": "3",
+      "source": "E-2.right",
+      "target": "OUT.left",
+      "kind": "utility",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    }
+  ],
+  "assumptions": [],
+  "revisions": []
+}

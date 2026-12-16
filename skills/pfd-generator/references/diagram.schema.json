@@ -1,0 +1,451 @@
+{
+  "$defs": {
+    "Equipment": {
+      "additionalProperties": false,
+      "properties": {
+        "tag": {
+          "pattern": "^[A-Za-z0-9_-]{1,16}$",
+          "title": "Tag",
+          "type": "string"
+        },
+        "symbol": {
+          "pattern": "^[a-z0-9_]{1,50}$",
+          "title": "Symbol",
+          "type": "string"
+        },
+        "label": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Label",
+          "type": "string"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "maximum": 1445,
+              "minimum": 55,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "X"
+        },
+        "y": {
+          "anyOf": [
+            {
+              "maximum": 530,
+              "minimum": 110,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Y"
+        },
+        "mirror": {
+          "default": false,
+          "title": "Mirror",
+          "type": "boolean"
+        },
+        "rotation": {
+          "default": 0,
+          "enum": [
+            0,
+            90,
+            180,
+            270
+          ],
+          "title": "Rotation",
+          "type": "integer"
+        },
+        "boundary": {
+          "anyOf": [
+            {
+              "enum": [
+                "feed",
+                "product"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Boundary"
+        },
+        "dcs": {
+          "default": false,
+          "title": "Dcs",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tag",
+        "symbol"
+      ],
+      "title": "Equipment",
+      "type": "object"
+    },
+    "Project": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "default": "Process overview",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Title",
+          "type": "string"
+        },
+        "company": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Company",
+          "type": "string"
+        },
+        "client": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Client",
+          "type": "string"
+        },
+        "project": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Project",
+          "type": "string"
+        },
+        "project_number": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Project Number",
+          "type": "string"
+        },
+        "drawing_number": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Drawing Number",
+          "type": "string"
+        },
+        "revision": {
+          "default": "A",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Revision",
+          "type": "string"
+        },
+        "date": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Date",
+          "type": "string"
+        },
+        "sheet": {
+          "default": "1 / 1",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Sheet",
+          "type": "string"
+        },
+        "status": {
+          "default": "For review",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Status",
+          "type": "string"
+        },
+        "drawn": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Drawn",
+          "type": "string"
+        },
+        "checked": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Checked",
+          "type": "string"
+        },
+        "approved": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Approved",
+          "type": "string"
+        },
+        "logo_png": {
+          "default": "",
+          "maxLength": 180000,
+          "title": "Logo Png",
+          "type": "string"
+        }
+      },
+      "title": "Project",
+      "type": "object"
+    },
+    "Revision": {
+      "additionalProperties": false,
+      "properties": {
+        "rev": {
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Rev",
+          "type": "string"
+        },
+        "date": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Date",
+          "type": "string"
+        },
+        "change": {
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Change",
+          "type": "string"
+        },
+        "drawn": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Drawn",
+          "type": "string"
+        },
+        "checked": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Checked",
+          "type": "string"
+        },
+        "approved": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Approved",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rev",
+        "change"
+      ],
+      "title": "Revision",
+      "type": "object"
+    },
+    "Stream": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z0-9_-]{1,16}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 60,
+          "title": "Source",
+          "type": "string"
+        },
+        "target": {
+          "maxLength": 60,
+          "title": "Target",
+          "type": "string"
+        },
+        "kind": {
+          "default": "process",
+          "enum": [
+            "process",
+            "utility",
+            "signal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "kg_h": {
+          "anyOf": [
+            {
+              "maximum": 100000000000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kg H"
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "maximum": 1000000.0,
+              "minimum": -273.15,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Temperature C"
+        },
+        "bar_abs": {
+          "anyOf": [
+            {
+              "maximum": 10000000.0,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bar Abs"
+        },
+        "mass_fractions": {
+          "maxProperties": 50,
+          "patternProperties": {
+            "^[^\\x00-\\x1f]*$": {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 42
+          },
+          "title": "Mass Fractions",
+          "type": "object"
+        },
+        "loop": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z0-9_-]{1,16}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Loop"
+        },
+        "line": {
+          "default": "",
+          "maxLength": 42,
+          "pattern": "^[^\\x00-\\x1f]*$",
+          "title": "Line",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "target"
+      ],
+      "title": "Stream",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "default": "PFD",
+      "enum": [
+        "PFD",
+        "PID",
+        "BFD",
+        "UFD"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "project": {
+      "$ref": "#/$defs/Project",
+      "default": {
+        "title": "Process overview",
+        "company": "",
+        "client": "",
+        "project": "",
+        "project_number": "",
+        "drawing_number": "",
+        "revision": "A",
+        "date": "",
+        "sheet": "1 / 1",
+        "status": "For review",
+        "drawn": "",
+        "checked": "",
+        "approved": "",
+        "logo_png": ""
+      }
+    },
+    "paper": {
+      "default": "A3",
+      "enum": [
+        "A4",
+        "A3",
+        "A2",
+        "A1",
+        "A0"
+      ],
+      "title": "Paper",
+      "type": "string"
+    },
+    "equipment": {
+      "items": {
+        "$ref": "#/$defs/Equipment"
+      },
+      "maxItems": 15,
+      "minItems": 1,
+      "title": "Equipment",
+      "type": "array"
+    },
+    "streams": {
+      "items": {
+        "$ref": "#/$defs/Stream"
+      },
+      "maxItems": 24,
+      "title": "Streams",
+      "type": "array"
+    },
+    "assumptions": {
+      "items": {
+        "maxLength": 42,
+        "pattern": "^[^\\x00-\\x1f]*$",
+        "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Assumptions",
+      "type": "array"
+    },
+    "revisions": {
+      "items": {
+        "$ref": "#/$defs/Revision"
+      },
+      "maxItems": 50,
+      "title": "Revisions",
+      "type": "array"
+    }
+  },
+  "required": [
+    "equipment"
+  ],
+  "title": "Diagram",
+  "type": "object"
+}

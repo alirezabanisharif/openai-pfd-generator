@@ -1,0 +1,108 @@
+{
+  "kind": "PFD",
+  "project": {
+    "title": "Transfer line",
+    "company": "",
+    "client": "",
+    "project": "",
+    "project_number": "",
+    "drawing_number": "PFD-001",
+    "revision": "A",
+    "date": "",
+    "sheet": "1 / 1",
+    "status": "For review",
+    "drawn": "",
+    "checked": "",
+    "approved": "",
+    "logo_png": ""
+  },
+  "paper": "A3",
+  "equipment": [
+    {
+      "tag": "IN",
+      "symbol": "tank_open",
+      "label": "",
+      "x": 210,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": "feed",
+      "dcs": false
+    },
+    {
+      "tag": "P-101",
+      "symbol": "pump_centrifugal",
+      "label": "",
+      "x": 570,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": false
+    },
+    {
+      "tag": "E-101",
+      "symbol": "hx_generic",
+      "label": "",
+      "x": 930,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": false
+    },
+    {
+      "tag": "OUT",
+      "symbol": "tank_open",
+      "label": "",
+      "x": 1290,
+      "y": 315,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": "product",
+      "dcs": false
+    }
+  ],
+  "streams": [
+    {
+      "id": "1",
+      "source": "IN.right",
+      "target": "P-101.suction",
+      "kind": "process",
+      "kg_h": 100.0,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    },
+    {
+      "id": "2",
+      "source": "P-101.discharge",
+      "target": "E-101.left",
+      "kind": "process",
+      "kg_h": 100.0,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    },
+    {
+      "id": "3",
+      "source": "E-101.right",
+      "target": "OUT.left",
+      "kind": "process",
+      "kg_h": 100.0,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    }
+  ],
+  "assumptions": [
+    "Illustrative steady flow of 100 kg/h"
+  ],
+  "revisions": []
+}

@@ -1,0 +1,141 @@
+{
+  "kind": "PID",
+  "project": {
+    "title": "Flow control loop",
+    "company": "",
+    "client": "",
+    "project": "",
+    "project_number": "",
+    "drawing_number": "PID-001",
+    "revision": "A",
+    "date": "",
+    "sheet": "1 / 1",
+    "status": "For review",
+    "drawn": "",
+    "checked": "",
+    "approved": "",
+    "logo_png": ""
+  },
+  "paper": "A3",
+  "equipment": [
+    {
+      "tag": "IN",
+      "symbol": "block",
+      "label": "",
+      "x": 160,
+      "y": 420,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": "feed",
+      "dcs": false
+    },
+    {
+      "tag": "FT-101",
+      "symbol": "instrument",
+      "label": "",
+      "x": 540,
+      "y": 420,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": false
+    },
+    {
+      "tag": "FV-101",
+      "symbol": "valve_control",
+      "label": "",
+      "x": 950,
+      "y": 420,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": false
+    },
+    {
+      "tag": "OUT",
+      "symbol": "block",
+      "label": "",
+      "x": 1330,
+      "y": 420,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": "product",
+      "dcs": false
+    },
+    {
+      "tag": "FIC-101",
+      "symbol": "instrument",
+      "label": "",
+      "x": 950,
+      "y": 160,
+      "mirror": false,
+      "rotation": 0,
+      "boundary": null,
+      "dcs": true
+    }
+  ],
+  "streams": [
+    {
+      "id": "1",
+      "source": "IN.right",
+      "target": "FT-101.left",
+      "kind": "signal",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": "101",
+      "line": ""
+    },
+    {
+      "id": "2",
+      "source": "FT-101.right",
+      "target": "FV-101.inlet",
+      "kind": "signal",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": "101",
+      "line": ""
+    },
+    {
+      "id": "3",
+      "source": "FV-101.outlet",
+      "target": "OUT.left",
+      "kind": "process",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": null,
+      "line": ""
+    },
+    {
+      "id": "4",
+      "source": "FT-101.top",
+      "target": "FIC-101.left",
+      "kind": "signal",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": "101",
+      "line": ""
+    },
+    {
+      "id": "5",
+      "source": "FIC-101.bottom",
+      "target": "FV-101.actuator",
+      "kind": "signal",
+      "kg_h": null,
+      "temperature_c": null,
+      "bar_abs": null,
+      "mass_fractions": {},
+      "loop": "101",
+      "line": ""
+    }
+  ],
+  "assumptions": [],
+  "revisions": []
+}
