@@ -1,13 +1,13 @@
 # PFD Generator for OpenAI ChatGPT
 
-**Alireza Banisharif** · Independent plugin · ChatGPT edition 1.2.0 · [MIT](LICENSE)
+**Alireza Banisharif** · Independent plugin · ChatGPT edition 1.2.1 · [MIT](LICENSE)
 
 ## [Download PFD-Generator-OpenAI.zip](https://github.com/alirezabanisharif/openai-pfd-generator/raw/refs/heads/main/PFD-Generator-OpenAI.zip)
 
-**Keep the ZIP intact.** Use the link above for ChatGPT. GitHub’s green Code button downloads the full repository instead.
+**Keep the ZIP intact.** Use the direct link above or select **Code → Download ZIP** on the main branch for `openai-pfd-generator-main.zip`. Download a fresh copy if you have an older archive. The plugin files are now included directly in the repository.
 
 1. Open [ChatGPT on the web](https://chatgpt.com/plugins) and select **Plugins → Add ZIP file**.
-2. Select **PFD-Generator-OpenAI.zip** and follow the import prompts.
+2. Select the ZIP you downloaded and follow the import prompts.
 3. Start a new chat and choose or mention **PFD Generator**.
 
 No extraction, Windows installer or local server is required for this edition. The upload option depends on your account and workspace permissions. New drawings depend on Python and file access in your chat. See [OpenAI’s import instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
@@ -33,4 +33,4 @@ Follow vapor from C-101 through E-101 to the reflux drum. Stream 5 returns as re
 | [desktop](desktop/) | Optional Codex desktop installer, Python sources and MCP server |
 | [archive](archive/) | Historical Git bundle |
 
-For desktop development, see the [drawing engine](desktop/engine.py), [symbol library](desktop/symbols_embedded.py) and [audit notes](docs/AUDIT.md). Keep the Windows launcher and the desktop ZIP together in the same folder.
+For the complete development tree, clone the repository. The source archive is configured to omit desktop, media, backup files and nested ZIPs. For desktop development, see the [drawing engine](desktop/engine.py), [symbol library](desktop/symbols_embedded.py) and [audit notes](docs/AUDIT.md). Keep the Windows launcher and the desktop ZIP together in the same folder.
