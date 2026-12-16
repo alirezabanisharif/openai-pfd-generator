@@ -1,6 +1,6 @@
 # PFD Generator for OpenAI ChatGPT
 
-**Alireza Banisharif** · Independent plugin · ChatGPT edition 1.2.2 · [MIT](LICENSE)
+**Alireza Banisharif** · Independent plugin · ChatGPT edition 1.3.0 · [MIT](LICENSE)
 
 ## [Download PFD-Generator-OpenAI.zip](https://github.com/alirezabanisharif/openai-pfd-generator/raw/refs/heads/main/PFD-Generator-OpenAI.zip)
 
@@ -15,6 +15,10 @@ No extraction, Windows installer or local server is required for this edition. T
 [Illustrated user manual and 117 searchable symbols](docs/PFD-Generator-ChatGPT-Manual.html) · [English video walkthrough](docs/PFD-Generator-ChatGPT-EN.mp4)
 
 Download the manual using **Download raw file** and open the HTML locally to use its interactive atlas.
+
+## Running version 1.3.0
+
+If you imported an earlier copy, download the updated ZIP and import it again. Start a new chat with Python or data analysis available. The default ethanol SVG and PDF example now includes a self-contained Python renderer in the skill text. It works without access to the separate scripts. This compact layout omits utilities and checks mass balances, line intersections and equipment clearance. The full engine and other export formats require access to bundled code. File creation still depends on the chat environment.
 
 ## Try ethanol distillation
 
