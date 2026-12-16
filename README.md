@@ -1,30 +1,62 @@
-# Process Engineering Diagram Generator
+# PFD Generator
 
-Version 1.0.0 · Alireza Banisharif · MIT · Original skill by Scott Duncan
+**Alireza Banisharif** · Version 1.1.0 · [MIT license](LICENSE)
 
-Create **conceptual drawings requiring qualified engineering review**. Never use these files for construction, commissioning, equipment sizing or verification of safety functions.
+Turn a process description into an editable conceptual drawing. Generate block flow, process flow, utility and instrumentation diagrams with named equipment ports, numbered streams and engineering tables.
 
-## Run locally
+![Flow control loop with a transmitter, controller and valve](Flow-control.svg)
 
-Unzip into a permanent directory and open a terminal there. Use CPython 3.12. On Windows with the Python launcher, run
+## Install from GitHub
 
-    py -3.12 -m venv .venv
-    .venv\Scripts\python.exe -m pip install -r requirements.txt
+1. Install Python 3.12 with the Windows launcher and Codex CLI. Verify **py -3.12 --version** and **codex --version** in PowerShell.
+2. On [the repository page](https://github.com/alirezabanisharif/openai-pfd-generator), click the green **Code** button and select **Download ZIP**. In Windows Explorer, choose **Extract All** and open the extracted folder.
+3. Double-click **Install-Windows.cmd**. The installer uses a dedicated Python environment and adds the plugin to a local Codex marketplace. It needs internet access to install dependencies. Keep the extracted project and its generated marketplace folder in place. If the distribution contains an inner source ZIP, the launcher unpacks it automatically into a sibling pfd-source folder. Keep that folder too.
+4. Open a new Codex chat and try the example below. Run **codex plugin list** to check installation.
+
+Prefer Git? Clone the repository and run the installer from its root.
+
+    git clone https://github.com/alirezabanisharif/openai-pfd-generator.git
+    cd openai-pfd-generator
+    py -3.12 install_plugin.py
+
+On macOS or Linux use **python3.12 install_plugin.py** for the last step. The installer uses the same local setup on each platform.
+
+## First drawing
+
+> Use PFD Generator to draw an A3 process flow diagram for a feed tank, a centrifugal pump, a heat exchanger and a product tank. Label each stream, check the routes and export PDF, SVG, VSDX and JSON. Leave unknown operating conditions blank.
+
+![Pumping example with named equipment and numbered streams](Transfer-line.svg)
+
+## Illustrated user manual
+
+Open [USER_MANUAL.html](USER_MANUAL.html) locally in your browser after extraction. The manual works offline. It includes a searchable atlas of 117 symbols with connection names and coordinates, sample prompts, revision instructions and troubleshooting.
+
+| File | Purpose |
+| --- | --- |
+| [symbols_embedded.py](symbols_embedded.py) | All 117 SVG geometries and named port coordinates in Python |
+| [engine.py](engine.py) | Diagram schema, routing, validation and exports |
+| [server.py](server.py) | Eleven MCP tools and the diagram viewer resource |
+| [USER_MANUAL.html](USER_MANUAL.html) | Illustrated offline reference |
+| [AUDIT.md](AUDIT.md) | Test scope and limitations |
+
+The structured engine reads the embedded geometry directly. To customize a symbol, edit the original SVG under skills/pfd-generator/symbols and run **python embed_symbols.py** from the full source folder, followed by **python test_engine.py**.
+
+Use the drawings for conceptual review only. A qualified engineer must verify the design. No project data is sent to a public drawing service. A connected AI host receives the inputs and tool results you share with it.
+
+
+## Running the engine manually
+
+After installation, open the full source directory in a terminal. On Windows run
+
     .venv\Scripts\python.exe engine.py samples/control/diagram.json output
-    .venv\Scripts\python.exe prepare_codex.py
 
-On macOS or Linux, run
-
-    python3.12 -m venv .venv
-    .venv/bin/python -m pip install -r requirements.txt
-    .venv/bin/python engine.py samples/control/diagram.json output
-    .venv/bin/python prepare_codex.py
+On macOS or Linux use .venv/bin/python instead.
 
 Open output/diagram.svg or output/diagram.pdf. Choose a new output directory for each CLI job. Existing diagram.* names there will be overwritten. For another design, edit samples/pumping/diagram.json in a copy. JSON is the revision master. An exported diagram.py needs engine.py and its skill directory on PYTHONPATH. Put the script in the plugin root and run it with the same Python environment.
 
-## Install in Codex
+## Manual Codex staging
 
-The preparation script creates a uniquely named local marketplace next to the extracted folder. Run both commands it prints to register the absolute path and install openai-pfd-generator@engineering-local. Keep the staged directory and virtual environment in place. The script embeds the interpreter and server paths in both staged MCP configurations. Restart Codex or start a fresh task and check the plugin tools. For updates, stage a fresh copy and register that marketplace after removing the old registration. No account upload is required.
+For manual setup after installing requirements.txt in a virtual environment, run prepare_codex.py using that environment. This creates a uniquely named local marketplace next to the extracted folder. Run both commands it prints to register the absolute path and install openai-pfd-generator@engineering-local. Keep the staged directory and virtual environment in place. The script embeds the interpreter and server paths in both staged MCP configurations. Restart Codex or start a fresh task and check the plugin tools. For updates, stage a fresh copy and register that marketplace after removing the old registration. No account upload is required.
 
 Try “Draw a conceptual transfer PFD from a feed tank through P-101 and E-101 to a product tank. Use 100 kg/h throughout as an illustrative assumption. Check total mass flow and export JSON, SVG, PDF and Visio.”
 
@@ -76,4 +108,5 @@ MCP accepts structured data, with no arbitrary path, Python, SVG, command or rem
 Install requirements-test.txt in the environment. Run python test_engine.py, python test_protocol.py and python examples.py. For browser tests install Playwright for Node and local Chrome, then run node test_viewer.cjs. Run the six build scripts under skills/pfd-generator/examples to regenerate the originals. See AUDIT.md for scope and known limitations. From a Git checkout run python package_plugin.py ../openai-pfd-generator.zip after staging all intended files. The workflow tests and uploads a build artifact without publishing a release.
 
 [Codex skills](https://developers.openai.com/codex/skills/) · [OpenAI plugin packaging](https://developers.openai.com/plugins/deploy/submission/) · [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) · [Original repository](https://github.com/alirezabanisharif/claude-pfd-generator)
+
 

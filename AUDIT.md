@@ -1,6 +1,10 @@
+# Version 1.1.0
+
+The embedded symbol set and offline manual extend the original package. The following notes describe the earlier conversion and initial test scope. See README.md for current installation instructions.
+
 # Conversion and verification record
 
-Source is the supplied claude-pfd-generator-main.zip, Claude plugin version 1.3.1. The source archive contained no Git history. Main in the accompanying bundle is an imported snapshot. The conversion is on openai-plugin. LICENSE retains the original MIT notices for Alireza Banisharif and Scott Duncan. UPSTREAM.md, CONTRIBUTING.md and references/upstream-skill.md are historical context. Use the root README for this edition.
+Source is the supplied claude-pfd-generator-main.zip, Claude plugin version 1.3.1. The source archive contained no Git history. Main in the accompanying bundle is an imported snapshot. The conversion is on openai-plugin. LICENSE retains the original MIT notices. UPSTREAM.md, CONTRIBUTING.md and references/upstream-skill.md are historical context. Use the root README for this edition.
 
 ## Reuse decisions
 
