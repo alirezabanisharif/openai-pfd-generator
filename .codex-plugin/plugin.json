@@ -1,6 +1,6 @@
 {
   "name": "openai-pfd-generator",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Create conceptual process diagrams in ChatGPT with named equipment ports, stream tables and editable vector exports.",
   "author": {
     "name": "Alireza Banisharif"
@@ -12,8 +12,15 @@
     "shortDescription": "Draw process flow diagrams",
     "category": "Productivity",
     "defaultPrompt": [
-      "Draw the illustrative ethanol distillation example with eight numbered streams and export SVG and PDF."
-    ]
+      "Draw the ethanol distillation example and export SVG and PDF."
+    ],
+    "longDescription": "Turn process descriptions into conceptual flow diagrams with equipment tags, numbered streams and stream tables. Check routing and export drawings for engineering review. Includes an ethanol distillation example and 117 equipment symbols.",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/alirezabanisharif/openai-pfd-generator",
+    "brandColor": "#106D68"
   },
   "skills": "./skills/"
 }
